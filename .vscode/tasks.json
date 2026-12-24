@@ -1,0 +1,283 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    {
+      "label": "MicroDuck · Gimnasio en directo",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "duckworld.live"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "MUJOCO_GL": "glfw",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PYTHONPATH": ""
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "MicroDuck · Atardecer panorámico",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "duckworld.live",
+        "--wide",
+        "--lighting",
+        "late",
+        "--seed",
+        "20"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "MUJOCO_GL": "glfw",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PYTHONPATH": ""
+        }
+      },
+      "problemMatcher": [],
+      "group": {
+        "kind": "build",
+        "isDefault": true
+      }
+    },
+    {
+      "label": "MicroDuck · Elegir circuito",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "duckworld.live",
+        "--seed",
+        "${input:circuit}"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "MUJOCO_GL": "glfw",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PYTHONPATH": ""
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "MicroDuck · Grabar recorrido",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "duckworld.live",
+        "--headless",
+        "--video",
+        "build/recorrido.mp4",
+        "--output",
+        "build/recorrido.json"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "MUJOCO_GL": "egl",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PYTHONPATH": ""
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "MicroDuck · Evaluar doce circuitos",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "duckworld.benchmark"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "MUJOCO_GL": "egl",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PYTHONPATH": ""
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "MicroDuck · Calibrar marcha",
+      "type": "process",
+      "command": "${workspaceFolder}/.venv/bin/python",
+      "args": [
+        "-m",
+        "duckworld.calibrate"
+      ],
+      "options": {
+        "cwd": "${workspaceFolder}",
+        "env": {
+          "MUJOCO_GL": "egl",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PYTHONPATH": ""
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Preparar entorno",
+      "type": "process",
+      "command": "uv",
+      "args": [
+        "sync",
+        "--frozen"
+      ],
+      "options": {
+        "env": {
+          "MUJOCO_GL": "egl",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PYTHONPATH": ""
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Generar 720 trayectorias",
+      "type": "process",
+      "command": ".venv/bin/python",
+      "args": [
+        "-m",
+        "duckworld.experiment"
+      ],
+      "options": {
+        "env": {
+          "MUJOCO_GL": "egl",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PYTHONPATH": ""
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Entrenar y evaluar",
+      "type": "process",
+      "command": ".venv/bin/python",
+      "args": [
+        "-m",
+        "duckworld.forecast"
+      ],
+      "options": {
+        "env": {
+          "MUJOCO_GL": "egl",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PYTHONPATH": ""
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Generar vídeo",
+      "type": "process",
+      "command": ".venv/bin/python",
+      "args": [
+        "-m",
+        "duckworld.demo"
+      ],
+      "options": {
+        "env": {
+          "MUJOCO_GL": "egl",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PYTHONPATH": ""
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Pruebas",
+      "type": "process",
+      "command": ".venv/bin/python",
+      "args": [
+        "-m",
+        "unittest",
+        "discover",
+        "-s",
+        "tests",
+        "-v"
+      ],
+      "options": {
+        "env": {
+          "MUJOCO_GL": "egl",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PYTHONPATH": ""
+        }
+      },
+      "problemMatcher": []
+    },
+    {
+      "label": "Probar pesos con una semilla",
+      "type": "process",
+      "command": ".venv/bin/python",
+      "args": [
+        "-m",
+        "duckworld.infer",
+        "--seed",
+        "${input:seed}"
+      ],
+      "options": {
+        "env": {
+          "MUJOCO_GL": "egl",
+          "OMP_NUM_THREADS": "1",
+          "OPENBLAS_NUM_THREADS": "1",
+          "PYTHONPATH": ""
+        }
+      },
+      "problemMatcher": []
+    }
+  ],
+  "inputs": [
+    {
+      "id": "pushAngle",
+      "type": "promptString",
+      "description": "Ángulo en grados desde +X hacia +Y",
+      "default": "45"
+    },
+    {
+      "id": "seed",
+      "type": "promptString",
+      "description": "Semilla de prueba de 1200 a 1239",
+      "default": "1200"
+    },
+    {
+      "id": "circuit",
+      "type": "pickString",
+      "description": "Circuito de entrenamiento",
+      "options": [
+        "0",
+        "1",
+        "2",
+        "3",
+        "4",
+        "5",
+        "6",
+        "7",
+        "8",
+        "9",
+        "10",
+        "11"
+      ],
+      "default": "0"
+    }
+  ]
+}

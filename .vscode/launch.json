@@ -1,0 +1,46 @@
+{
+  "version": "0.2.0",
+  "configurations": [
+    {
+      "name": "Gimnasio predictivo",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "duckworld.live",
+      "args": [],
+      "cwd": "${workspaceFolder}",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "env": {
+        "MUJOCO_GL": "glfw",
+        "OMP_NUM_THREADS": "1",
+        "OPENBLAS_NUM_THREADS": "1",
+        "PYTHONPATH": ""
+      },
+      "console": "integratedTerminal"
+    },
+    {
+      "name": "Inspeccionar decisión",
+      "type": "debugpy",
+      "request": "launch",
+      "module": "duckworld.infer",
+      "args": [
+        "--seed",
+        "${input:seed}"
+      ],
+      "cwd": "${workspaceFolder}",
+      "python": "${workspaceFolder}/.venv/bin/python",
+      "env": {
+        "PYTHONPATH": "",
+        "OMP_NUM_THREADS": "1"
+      },
+      "console": "integratedTerminal"
+    }
+  ],
+  "inputs": [
+    {
+      "id": "seed",
+      "type": "promptString",
+      "description": "Semilla de 1200 a 1239",
+      "default": "1200"
+    }
+  ]
+}

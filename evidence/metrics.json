@@ -1,0 +1,20 @@
+{
+  "test_groups": 40,
+  "fall_count": 56,
+  "branches": 120,
+  "ade_m": 0.010843867774194518,
+  "constant_velocity_m": 0.18011507142309482,
+  "brier": 0.031144415959715843,
+  "constant_brier": 0.24973958730697632,
+  "falls_neutral": 18,
+  "fixed_vy": 0.14,
+  "falls_fixed": 16,
+  "falls_selected": 14,
+  "falls_oracle": 13,
+  "improved": 3,
+  "worsened": 1,
+  "paired_reduction_ci95": [
+    -0.05000000074505806,
+    0.15000000596046448
+  ]
+}
