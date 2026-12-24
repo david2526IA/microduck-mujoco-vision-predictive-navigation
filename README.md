@@ -79,3 +79,5 @@ Project code uses the [Apache 2.0 license](LICENSE). Robot meshes use CC BY-NC-S
 ## Model export and contributions
 
 Run `.venv/bin/python huggingface/inference.py` for a standalone CPU example. The [release guide](CONTRIBUTING.md) explains how to verify the Safetensors export, rebuild the GIF and package the model for Hugging Face.
+
+**Autor** [David (@david2526IA)](https://github.com/david2526IA)
