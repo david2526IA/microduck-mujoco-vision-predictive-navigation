@@ -1,6 +1,6 @@
 # MicroDuck in MuJoCo · RGB obstacle detection and predictive navigation for a walking biped
 
-[Español](README.es.md) · [Full run](evidence/seed20.mp4) · [Navigation benchmark](evidence/vision-benchmark.json) · [Forecast model card](huggingface/README.md)
+[Hugging Face](https://huggingface.co/BravoRobots/microduck-mujoco-vision-predictive-navigation) · [Español](README.es.md) · [Full run](evidence/seed20.mp4) · [Navigation benchmark](evidence/vision-benchmark.json) · [Forecast model card](huggingface/README.md)
 
 MicroDuck starts with an empty obstacle map. Every 200 ms it updates the map from a head-mounted RGB camera, projects seven possible paths over the next two seconds and chooses a turn that leaves room for its body.
 
@@ -67,6 +67,10 @@ The [forecast ensemble](duckworld/forecast.py) predicts torso motion and fall ri
 The 120 test branches share 40 starting states. The paired 95% bootstrap interval for fall reduction spans −5 to +15 percentage points. The experiment does not establish a reliable control advantage.
 
 [Branch comparison video](evidence/branches.mp4) · [Metrics](evidence/metrics.json) · [Predictions](evidence/branches.csv) · [Data generation](duckworld/experiment.py)
+
+## Project mirrors
+
+[Personal GitHub](https://github.com/david2526IA/microduck-mujoco-vision-predictive-navigation) · [Bravo Robots](https://github.com/Bravo-Robots/microduck-mujoco-vision-predictive-navigation)
 
 ## Reuse and attribution
 

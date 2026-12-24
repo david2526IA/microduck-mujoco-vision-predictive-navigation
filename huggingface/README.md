@@ -1,5 +1,6 @@
 ---
 language: en
+license: apache-2.0
 tags:
 - robotics
 - mujoco
@@ -29,3 +30,9 @@ The training set uses 160 simulated starting states, with 40 for validation and 
 On 120 held-out branches the ensemble achieved 10.84 mm mean trajectory error and a Brier score of 0.0311. Command selection resulted in 14 falls over 40 states versus 16 with a fixed validation-selected command. The paired 95% bootstrap interval for the reduction is −5 to +15 percentage points. Control improvement remains uncertain.
 
 The Safetensors export matched the source predictor exactly on all 40 held-out inputs. The rollout horizon is short and the simulated gait distribution is narrow. Do not treat risk as a hardware safety guarantee. The package excludes the robot geometry and external walking policies.
+
+## Source and license
+
+[Personal GitHub](https://github.com/david2526IA/microduck-mujoco-vision-predictive-navigation) · [Bravo Robots](https://github.com/Bravo-Robots/microduck-mujoco-vision-predictive-navigation)
+
+The original model export and inference example are released under Apache 2.0. Simulator assets and third-party gait policies are excluded.
