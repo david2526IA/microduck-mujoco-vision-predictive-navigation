@@ -199,28 +199,28 @@ class Live:
             draw.text((x, y), msg, font=self.fonts[f], fill=c)
 
         label(22, 16, "MICRODUCK", MINT, 3)
-        label(232, 21, "GIMNASIO PREDICTIVO", LIGHT, 2)
+        label(232, 21, "PREDICTIVE NAVIGATION", LIGHT, 2)
         label(
             694,
             23,
-            f"{step * 0.02:05.2f} s     /     META  {np.linalg.norm(pos - GOAL):.2f} m",
+            f"{step * 0.02:05.2f} s     /     GOAL  {np.linalg.norm(pos - GOAL):.2f} m",
             LIGHT,
             1,
         )
         if self.vision:
-            label(980, 12, "CÁMARA RGB    /    5 Hz", MINT, 1)
+            label(980, 12, "RGB CAMERA    /    5 Hz", MINT, 1)
             label(
                 980,
                 36,
-                f"{len(record['visible'])} visibles   ·   {len(record['known'])} en memoria   ·   Rev. {record['revision']}",
+                f"{len(record['visible'])} visible   ·   {len(record['known'])} in memory   ·   Rev. {record['revision']}",
                 MUTED,
             )
             draw.rounded_rectangle((12, 72, 248, 104), 6, fill="#0b1821")
-            label(21, 79, f"PLAN {step // 10 + 1:03d}    /    SIN MAPA", MINT, 1)
+            label(21, 79, f"PLAN {step // 10 + 1:03d}    /    VISUAL MAP", MINT, 1)
         else:
-            label(980, 24, "MAPA CONOCIDO", MUTED, 1)
-        label(980, 296, "PRÓXIMOS 2 SEGUNDOS", LIGHT, 1)
-        label(980, 327, "Giro (rad/s)       Margen       Coste", MUTED)
+            label(980, 24, "KNOWN MAP", MUTED, 1)
+        label(980, 296, "NEXT 2 SECONDS", LIGHT, 1)
+        label(980, 327, "Turn (rad/s)     Clearance      Cost", MUTED)
         for j, w in enumerate(RATES):
             y = 351 + 32 * j
             col = MINT if j == chosen else RED if gap[j] < 0.035 else BLUE
@@ -235,20 +235,20 @@ class Live:
                 col,
                 1,
             )
-        label(980, 584, "Margen mínimo exigido   3,5 cm", MUTED)
-        label(980, 610, "Se elige el menor coste viable.", LIGHT)
+        label(980, 584, "Required clearance   3.5 cm", MUTED)
+        label(980, 610, "Lowest feasible cost wins.", LIGHT)
         for x, col, txt in [
-            (22, MINT, "Elegida"),
-            (143, BLUE, "Alternativa"),
-            (292, RED, "Descartada"),
-            (458, LIGHT, "Recorrido"),
+            (22, MINT, "Chosen"),
+            (143, BLUE, "Alternative"),
+            (292, RED, "Rejected"),
+            (458, LIGHT, "Path"),
         ]:
             draw.line((x, 651, x + 22, 651), fill=col, width=4)
             label(x + 30, 642, txt, col, 1)
         label(
             23,
             682,
-            "50 Hz   /   Plan 5 Hz     ·     Espacio: pausa     ·     N: paso     ·     C: cámara     ·     Esc: salir",
+            "50 Hz   /   Plan 5 Hz     ·     Space: pause     ·     N: step     ·     C: camera     ·     Esc: exit",
             MUTED,
         )
 
@@ -293,7 +293,7 @@ class Live:
                 overlay.rectangle((0, 0, 960, 63), fill="#0b302e")
                 overlay.text(
                     (22, 19),
-                    "PAUSA    /    Espacio para caminar    ·    N para avanzar una decisión",
+                    "PAUSED    /    Space to walk    ·    N for one decision",
                     font=self.fonts[2],
                     fill=MINT,
                 )
@@ -316,7 +316,7 @@ class Live:
             draw.rectangle((0, 0, 960, 63), fill="#102f2c")
             draw.text(
                 (25, 14),
-                "META ALCANZADA" if end == "goal" else end.upper(),
+                "GOAL REACHED" if end == "goal" else end.upper(),
                 font=self.fonts[3],
                 fill=MINT,
             )

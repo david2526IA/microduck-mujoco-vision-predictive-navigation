@@ -1,14 +1,28 @@
-# MicroDuck en MuJoCo · Navegación autónoma con cámara RGB, detección de obstáculos y predicción de trayectorias
+# MicroDuck in MuJoCo · RGB obstacle detection and predictive navigation for a walking biped
 
-MicroDuck explora una pista de gimnasio con una cámara RGB simulada. Cada 200 ms actualiza su memoria de obstáculos, compara siete trayectorias y elige una orden de giro. El panel muestra las observaciones y la ruta elegida.
+[Español](README.es.md) · [Full run](evidence/seed20.mp4) · [Navigation benchmark](evidence/vision-benchmark.json) · [Forecast model card](huggingface/README.md)
 
-[![MicroDuck en el circuito al atardecer](evidence/seed20.jpg)](evidence/seed20.mp4)
+MicroDuck starts with an empty obstacle map. Every 200 ms it updates the map from a head-mounted RGB camera, projects seven possible paths over the next two seconds and chooses a turn that leaves room for its body.
 
-[Vídeo del circuito 20](evidence/seed20.mp4) · [Telemetría](evidence/seed20.json) · [Evaluación de 12 recorridos](evidence/vision-benchmark.json) · [Guía de percepción](docs/VISION.md)
+[![MicroDuck moves between foam posts while the dashboard compares seven turns, camera detections and estimated clearance.](docs/media/demo.gif)](evidence/seed20.mp4)
 
-## Ejecutar en Linux
+**Circuit 20 · late lighting.** The robot reached the goal in 20.54 simulated seconds, traveled 3.97 m and recorded zero post-contact samples. [Inspect the telemetry](evidence/seed20.json) or [watch a daylight run](evidence/vision.mp4).
 
-Usa uv, Python 3.12 y OpenGL. Para grabar sin ventana se necesita EGL. La simulación y las políticas funcionan sin instalar Isaac Lab.
+## Navigation benchmark
+
+**11 of 12 runs reached the goal.** Six layouts were tested under two lighting conditions. The remaining run stopped at the end line on layout 0 under late lighting. No post contacts were sampled in any run.
+
+| Lighting | Goals | Matched posts | Median position error | Post-contact samples |
+|---|---:|---:|---:|---:|
+| Day | 6/6 | 29/30 | 1.48 cm | 0 |
+| Late | 5/6 | 29/30 | 1.02 cm | 0 |
+| **Combined** | **11/12** | **58/60** | **1.21 cm** | **0** |
+
+The benchmark matches final map estimates to post centers within 20 cm. Errors describe matched posts only. The robot knows the goal, lane boundaries, post colors and dimensions, and simulated camera and body poses. The test covers static posts in simulation. It does not establish general object recognition or real-world collision avoidance.
+
+## Run the gym
+
+Use Linux, Python 3.12, Git, uv and OpenGL. Headless rendering requires EGL. Install DejaVu fonts for the dashboard. No Isaac installation is required.
 
 ```bash
 unset PYTHONPATH
@@ -16,89 +30,48 @@ uv sync --frozen
 ./gym.sh --wide --lighting late --seed 20
 ```
 
-En VS Code, Ctrl+Mayús+B abre el circuito al atardecer. Espacio pausa, N avanza una decisión, C cambia la vista y Esc sale.
+**Space** pauses or resumes. **N** advances one decision, **C** changes the camera and **Esc** exits. Use the default build task in VS Code to open the same scene.
 
-## Resultados y límites
-
-En el [recorrido de verificación](evidence/seed20.json) se alcanzó la meta en 20,54 segundos simulados tras recorrer 3,97 m sin contactos con postes. En 12 recorridos grabados con dos condiciones de iluminación hubo 11 llegadas, una parada en el límite de pista y cero muestras de contacto con los postes. La cámara observa postes de colores conocidos. El robot conoce la meta, la geometría del carril y su pose simulada. Empieza sin las coordenadas de los postes. El experimento de predicción de caídas por empujones se evalúa por separado. La transferencia de la política de pendientes desde Isaac Lab queda pendiente.
-
-Para repetir la prueba sin sobrescribir las evidencias publicadas, usa `./gym.sh --headless --wide --lighting late --seed 20 --video build/demo.mp4 --output build/demo.json`.
-
-[Licencia del código](LICENSE) · [Modelos y licencias de terceros](THIRD_PARTY.md)
-
-## Navegación con cámara RGB · MuJoCo
-
-Abre VS Code y ejecuta la tarea **MicroDuck · Atardecer panorámico** o `./gym.sh --wide --lighting late --seed 20`. MicroDuck descubre los postes mientras camina y compara siete trayectorias cada 200 ms. En 12 pruebas llegó 11 veces y se detuvo una vez en el límite de pista, sin contactos con postes.
-
-[![Vista panorámica al atardecer](evidence/vision-late.jpg)](evidence/vision-late.mp4)
-
-[Vídeo panorámico](evidence/vision-late.mp4) · [Seguimiento diurno](evidence/vision.mp4) · [Render Cycles](evidence/vision-cycles.png) · [Método y límites](docs/VISION.md) · [Métricas](evidence/vision-benchmark.json)
-
-## Etapa anterior · Gimnasio con mapa conocido
-
-MicroDuck camina hacia la meta, evalúa siete alternativas y corrige el rumbo cada 200 ms. Ejecuta `./gym.sh --ready --known-map`. La primera instalación requiere uv.
-
-[Guía, controles y resultados](docs/GIMNASIO.md) · [Vídeo de MuJoCo](evidence/gym.mp4) · [Render de Blender](evidence/court-cycles.mp4) · [Evaluación](evidence/navigation.json)
-
-[![Trayectorias y márgenes en el gimnasio](evidence/gym.jpg)](evidence/gym.mp4)
-
-## Experimento inicial de equilibrio
-
-¿Puede MicroDuck anticipar qué paso lateral lo mantendrá de pie después de un empujón? Esta primera versión predice el movimiento del tronco y el riesgo de caída durante 800 ms. Cada experimento parte de un mismo estado y ensaya tres órdenes en el robot articulado de MuJoCo.
-
-[Plan por módulos](docs/PLAN.md) · [Vídeo](evidence/branches.mp4) · [Métricas](evidence/metrics.json) · [Predicciones por caso](evidence/branches.csv) · [Licencias](THIRD_PARTY.md)
-
-![Ensayo comparativo de tres órdenes](evidence/preview.jpg)
-
-## Uso en VS Code
-
-Abre la carpeta raíz. En **Terminal → Ejecutar tarea**, elige **Preparar entorno** y después **Probar pesos con una semilla**. Usa una semilla entre 1200 y 1239. Para depurar el equilibrio elige el perfil «Inspeccionar decisión» y pulsa F5. El conjunto de datos y los pesos están incluidos. Regenerar las trayectorias y entrenar reemplaza las versiones locales.
-
-En Linux con Python 3.12 y uv, estos comandos equivalen a las tareas del editor. La grabación necesita EGL y las fuentes DejaVu.
+### Record a new run and check the code
 
 ```bash
-unset PYTHONPATH
-export MUJOCO_GL=egl OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1
-uv sync --frozen
+./gym.sh --headless --wide --lighting late --seed 20 \\
+  --video build/demo.mp4 --output build/demo.json
+.venv/bin/python -m unittest discover -s tests -q
+```
+
+To regenerate all 12 results, run `MUJOCO_GL=egl .venv/bin/python -m duckworld.vision_benchmark`. This replaces the tracked benchmark JSON. Use a clean checkout for comparisons.
+
+## From pixels to a turn command
+
+1. **Detect.** The [vision module](duckworld/vision.py) uses a 320 × 240 RGB image and the known height of the post color boundary to estimate range. Two sightings confirm a landmark.
+2. **Predict.** The [planner](duckworld/navigation.py) rotates seven measured motion paths into the current body heading. It reserves a 12 cm body envelope plus the obstacle radius.
+3. **Choose.** Paths with under 3.5 cm of predicted clearance are rejected. The remaining paths are ranked by progress, clearance, turning effort, command changes and route alignment.
+
+Use `--known-map` for the ground-truth baseline or `--local-only` to disable route guidance. [Camera notes in Spanish](docs/VISION.md) · [Known-map results](evidence/navigation.json)
+
+## Separate experiment · Predicting falls after a push
+
+The [forecast ensemble](duckworld/forecast.py) predicts torso motion and fall risk for three lateral commands after an impulse. The navigation demo uses a calibrated gait bank, not this ensemble. Run the predictor without opening the gym.
+
+```bash
 .venv/bin/python -m duckworld.infer --seed 1200
-.venv/bin/python -m unittest discover -s tests -v
 ```
 
-Para reconstruir todo, ejecuta las etapas siguientes en orden.
-
-```bash
-.venv/bin/python -m duckworld.experiment --workers 4
-.venv/bin/python -m duckworld.forecast
-.venv/bin/python -m duckworld.demo
-```
-
-## Qué se mide
-
-La política ONNX camina a una consigna frontal de 0,10 m/s. Tras 50–75 ciclos se aplica durante 60 ms una fuerza lateral de signo aleatorio y magnitud uniforme de 11 a 21 N. Al cesar la fuerza, el controlador recibe una consigna lateral constante de −0,14, 0 o +0,14 m/s. MuJoCo integra a 200 Hz, BAM actualiza los actuadores y la política opera a 50 Hz. Se reinicia el simulador para cada rama.
-
-El modelo recibe 25 valores medidos en el simulador (altura, cuaternión, velocidad libre y posiciones articulares) más la acción candidata. Cinco redes con inicializaciones distintas aprenden a estimar 40 desplazamientos XYZ y una puntuación de caída. La altura inferior a 55 mm o la componente vertical del eje superior inferior a 0,35 en cualquier muestra marcan una caída. El criterio incluye la primera muestra.
-
-- **Trayectoria**. Error medio de posición 3D en metros frente a extrapolación lineal de la velocidad inicial.
-- **Riesgo**. Error cuadrático de probabilidad (Brier) frente a la prevalencia de entrenamiento. Menor es mejor. Los porcentajes del vídeo son estimaciones sin calibración externa.
-- **Decisión**. Se elige el menor riesgo estimado. La referencia fija minimiza las caídas de validación. El oráculo conoce los tres resultados y proporciona el mínimo posible para estas acciones. En caso de empate se usa la primera acción.
-- **Incertidumbre**. Se remuestrean 10 000 veces los 40 grupos completos de prueba. Un intervalo que incluya cero impide afirmar una reducción concluyente.
-
-El vídeo muestra a media velocidad los primeros cuatro grupos de prueba con desenlaces diferentes, o todos los disponibles si hay menos. La línea azul estima la altura y la amarilla muestra el registro de MuJoCo. La cámara sigue al robot. Las métricas usan todos los grupos, incluidos los que terminan igual.
-
-## Alcance
-
-En el piloto con fuerzas entre −6 y 6 N no se observó ninguna caída. El [informe del piloto](docs/pilot/weak-push.json) explica por qué se cambió de distribución y se reservaron otras semillas. Los empujones son pruebas virtuales de estrés. El modelo recibe estado privilegiado y evalúa una orden aislada sobre suelo plano. En este piloto quedan pendientes la comparación con PhysX y la validación física. No usar estos valores de fuerza como protocolo para hardware.
-
-## Resultado de la primera campaña
-
-240 estados de partida, 720 trayectorias y 75 grupos en los que la acción cambió el resultado. Se usaron 160 grupos para ajustar los pesos, 40 para seleccionarlos y 40 para la evaluación final.
-
-| Medida en prueba | Modelo | Referencia |
+| Held-out metric | Ensemble | Baseline |
 |---|---:|---:|
-| Error medio de posición del tronco | 10,84 mm | 180,12 mm a velocidad constante |
-| Brier sobre 120 ramas | 0,0311 | 0,2497 con frecuencia fija |
-| Caídas por 40 decisiones | 14 | 16 con la mejor orden fija de validación y 18 con orden neutra |
+| Mean trajectory error | 10.84 mm | 180.12 mm, constant velocity |
+| Brier score | 0.0311 | 0.2497, constant frequency |
+| Falls across 40 decisions | 14 | 16, best fixed validation command |
 
-En tres casos se evitó una caída respecto a la mejor orden fija y en uno se produjo una caída adicional. El intervalo bootstrap del 95 % para la reducción va de −5 a +15 puntos porcentuales. No hay evidencia concluyente de una mejora en control. En 13 casos las tres acciones fallaron.
+The 120 test branches share 40 starting states. The paired 95% bootstrap interval for fall reduction spans −5 to +15 percentage points. The experiment does not establish a reliable control advantage.
 
-**NO FALL** significa que no se cruzó el umbral durante 800 ms. El robot puede terminar inclinado o caer después. La siguiente prueba debe observar la recuperación durante más tiempo, exigir estabilidad sostenida y ampliar la variedad de estados iniciales. Las 26 duraciones posibles de marcha previa reducen la diversidad de la prueba. No se ha medido generalización a otros suelos ni a otros motores físicos.
+[Branch comparison video](evidence/branches.mp4) · [Metrics](evidence/metrics.json) · [Predictions](evidence/branches.csv) · [Data generation](duckworld/experiment.py)
+
+## Reuse and attribution
+
+Project code uses the [Apache 2.0 license](LICENSE). Robot meshes use CC BY-NC-SA 4.0. The locomotion policies retain their original terms. See [third-party sources and licenses](THIRD_PARTY.md). The simulator uses its own gait policy. Transfer of an Isaac Lab recovery controller has not been validated here.
+
+## Model export and contributions
+
+Run `.venv/bin/python huggingface/inference.py` for a standalone CPU example. The [release guide](CONTRIBUTING.md) explains how to verify the Safetensors export, rebuild the GIF and package the model for Hugging Face.
